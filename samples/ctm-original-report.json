@@ -1,0 +1,21 @@
+{
+  "findings": [
+    {"state":"fail","external_codes":["30925"],"evidence":[{"evidence_id":"dom-1"}],
+     "text":"Form has no phone field or SMS checkbox"},
+    {"state":"fail","external_codes":["30924"],"evidence":[{"evidence_id":"dom-2"}],
+     "text":"Form missing CTIA SMS disclosures"},
+    {"state":"fail","external_codes":["30932"],"evidence":[{"url":"https://www.ctm.com/legal/privacy/"}],
+     "text":"Privacy Policy ... It never states that mobile information will not be shared (excerpt: 200 chars)"},
+    {"state":"warn","external_codes":["30563"],"evidence":[{"url":"https://www.ctm.com/legal/tos/"}],
+     "text":"Under Twilio's Sept 2026 Unified Policy (Error 30563)..."},
+    {"state":"warn","external_codes":["30886"],"evidence":[{"evidence_id":"camp-1"}],"text":"No campaign description entered yet"},
+    {"state":"warn","external_codes":["30893"],"evidence":[{"evidence_id":"camp-2"}],"text":"No sample messages entered yet"},
+    {"state":"pass","external_codes":["30922"],"evidence":[{"evidence_id":"l-1"}],"text":"Privacy & Terms are linked"},
+    {"state":"pass","external_codes":["30919"],"evidence":[{"evidence_id":"l-2"}],"text":"Website has sufficient business context (1034 words)"},
+    {"state":"pass","external_codes":["30907"],"evidence":[{"evidence_id":"l-3"}],"text":"Website visibly identifies CTM"}
+  ],
+  "coverage": {"pass":3,"unknown":0,"not_applicable":0,"total":9},
+  "proposed": [
+    {"text":"SMS checkbox with disclosures","asserted_as_observed":true}
+  ]
+}

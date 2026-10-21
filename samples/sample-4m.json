@@ -1,0 +1,393 @@
+{
+  "audit": {
+    "audit_id": "07a892ab",
+    "audited_url": "https://4mdentalimplants.com/",
+    "started_at": "2026-10-21T14:15:50.663Z",
+    "finished_at": "2026-10-21T14:16:06.577Z"
+  },
+  "campaign": {
+    "brand_name": "4M Dental Implant Center",
+    "usecase": "MARKETING"
+  },
+  "registry_version": "1.0.0",
+  "registry_verified_at": "2026-10-21",
+  "coverage": {
+    "pages": [
+      {
+        "url": "https://4mdentalimplants.com/",
+        "role": "home",
+        "http_status": 200,
+        "form_count": 1,
+        "phone_inputs": 1,
+        "sms_checkboxes": 1
+      },
+      {
+        "url": "https://4mdentalimplants.com/privacy-policy/",
+        "role": "privacy",
+        "http_status": 200,
+        "form_count": 0,
+        "phone_inputs": 0,
+        "sms_checkboxes": 0
+      },
+      {
+        "url": "https://4mdentalimplants.com/terms-of-use/",
+        "role": "terms",
+        "http_status": 200,
+        "form_count": 0,
+        "phone_inputs": 0,
+        "sms_checkboxes": 0
+      }
+    ],
+    "limitations": [
+      "https://4mdentalimplants.com/: Page contains iframes; content inside them was not rendered. Treat related checks as unknown.",
+      "https://4mdentalimplants.com/privacy-policy/: Page contains iframes; content inside them was not rendered. Treat related checks as unknown.",
+      "https://4mdentalimplants.com/terms-of-use/: Page contains iframes; content inside them was not rendered. Treat related checks as unknown."
+    ],
+    "crawl_failures": []
+  },
+  "results": [
+    {
+      "rule_id": "R-LINK-POLICIES",
+      "external_code": null,
+      "severity": "info",
+      "root_cause": "RC-WEBSITE-CONTEXT",
+      "state": "pass",
+      "title": "Privacy Policy and Terms links resolve and are reachable",
+      "detail": "Privacy HTTP 200, Terms HTTP 200",
+      "evidence_refs": [
+        {
+          "url": "https://4mdentalimplants.com/privacy-policy/"
+        },
+        {
+          "url": "https://4mdentalimplants.com/terms-of-use/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rule_id": "R-30907",
+      "external_code": "30907",
+      "severity": "warn",
+      "root_cause": "RC-WEBSITE-CONTEXT",
+      "state": "pass",
+      "title": "Campaign vetting rejection - Website URL Validation Issue",
+      "detail": "Page identifies \"4M Dental Implant Center\". No 30907 condition observed.",
+      "evidence_refs": [
+        {
+          "url": "https://4mdentalimplants.com/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rule_id": "R-30920",
+      "external_code": "30920",
+      "severity": "warn",
+      "root_cause": "RC-WEBSITE-CONTEXT",
+      "state": "not_applicable",
+      "title": "Campaign rejected: Website is only a form; insufficient business context",
+      "detail": "Audited URL is a business root page, not a standalone form.",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "rule_id": "R-OPTIN-ABSENT",
+      "external_code": null,
+      "severity": "fail",
+      "root_cause": "RC-OPTIN-CONTROL",
+      "state": "pass",
+      "title": "No SMS opt-in control on the audited URL (local rule)",
+      "detail": "Phone input and SMS consent control both present and visible.",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "rule_id": "R-30925",
+      "external_code": "30925",
+      "severity": "fail",
+      "root_cause": "RC-OPTIN-CONTROL",
+      "state": "pass",
+      "title": "Campaign rejected: Opt-in must be unchecked by default; active consent required",
+      "detail": "SMS consent is unchecked at rest, including after hydration.",
+      "evidence_refs": [
+        {
+          "url": "https://4mdentalimplants.com/",
+          "evidence_id": "input_2_7_1",
+          "selector": "input[type=checkbox][name=\"input_7.1\"]"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rule_id": "R-30508",
+      "external_code": "30508",
+      "severity": "fail",
+      "root_cause": "RC-OPTIN-CONTROL",
+      "state": "pass",
+      "title": "Toll Free verification rejection - Pre-selected opt-in checkbox is not allowed",
+      "detail": "Toll-free variant of the same pre-selection check.",
+      "evidence_refs": [
+        {
+          "url": "https://4mdentalimplants.com/",
+          "evidence_id": "input_2_7_1",
+          "selector": "input[type=checkbox][name=\"input_7.1\"]"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rule_id": "R-30931",
+      "external_code": "30931",
+      "severity": "fail",
+      "root_cause": "RC-OPTIN-CONTROL",
+      "state": "warn",
+      "title": "Campaign rejected: Opt-in process must allow consumers to decline",
+      "detail": "Consent has aria-required=\"true\" (and often a visible asterisk) but no `required` attribute. Not a deterministic rejection; a human reviewer may read it as mandatory.",
+      "evidence_refs": [
+        {
+          "url": "https://4mdentalimplants.com/",
+          "evidence_id": "input_2_7_1",
+          "selector": "input[type=checkbox][name=\"input_7.1\"]"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rule_id": "R-30923",
+      "external_code": "30923",
+      "severity": "fail",
+      "root_cause": "RC-OPTIN-CONTROL",
+      "state": "pass",
+      "title": "Campaign rejected: Message consent cannot be required for service use",
+      "detail": "Submission is not blocked on consent.",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "rule_id": "R-30556",
+      "external_code": "30556",
+      "severity": "fail",
+      "root_cause": "RC-OPTIN-CONTROL",
+      "state": "pass",
+      "title": "SMS consent is bundled with other communication channels",
+      "detail": "Consent label is SMS-specific, not bundled with other channels.",
+      "evidence_refs": [
+        {
+          "url": "https://4mdentalimplants.com/",
+          "evidence_id": "input_2_7_1",
+          "selector": "input[type=checkbox][name=\"input_7.1\"]"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rule_id": "R-30924",
+      "external_code": "30924",
+      "severity": "fail",
+      "root_cause": "RC-OPTIN-CONTROL",
+      "state": "pass",
+      "title": "Campaign rejected: Missing or non-compliant consent agreement language in opt-in flow",
+      "detail": "All four Twilio-documented elements present: message type, frequency, rates, opt-out.",
+      "evidence_refs": [
+        {
+          "url": "https://4mdentalimplants.com/",
+          "evidence_id": "input_2_7_1",
+          "selector": "input[type=checkbox][name=\"input_7.1\"]"
+        }
+      ],
+      "note": "HELP language absent — not required by 30924; reported as optional only."
+    },
+    {
+      "rule_id": "R-30932",
+      "external_code": "30932",
+      "severity": "fail",
+      "root_cause": "RC-POLICY-CONFLICT",
+      "state": "fail",
+      "title": "Campaign rejected: Privacy policy must disclose third-party data sharing",
+      "detail": "Policy permits sharing with affiliates/marketing partners and has no explicit carve-out.",
+      "evidence_refs": [
+        {
+          "url": "https://4mdentalimplants.com/privacy-policy/",
+          "evidence_id": "privacy-text"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rule_id": "R-30908",
+      "external_code": "30908",
+      "severity": "fail",
+      "root_cause": "RC-POLICY-CONFLICT",
+      "state": "fail",
+      "title": "Campaign vetting rejection - Compliant Privacy Policy Required",
+      "detail": "Conflicting sharing language present. A compliant paragraph alone does not cure it without 'notwithstanding any other provision' language.",
+      "evidence_refs": [
+        {
+          "url": "https://4mdentalimplants.com/privacy-policy/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rule_id": "R-30563",
+      "external_code": "30563",
+      "severity": "fail",
+      "root_cause": "RC-TERMS-LIABILITY",
+      "state": "fail",
+      "title": "Terms of Service missing carrier liability disclosure",
+      "detail": "No carrier non-liability clause (carriers not liable for delayed/undelivered messages).",
+      "evidence_refs": [
+        {
+          "url": "https://4mdentalimplants.com/terms-of-use/",
+          "evidence_id": "terms-text"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rule_id": "R-30909",
+      "external_code": "30909",
+      "severity": "fail",
+      "root_cause": "RC-MESSAGE-FLOW",
+      "state": "unknown",
+      "title": "Campaign rejected: Message Flow or Call to Action incomplete/unverified",
+      "detail": "No message_flow supplied. This rule reads the registration field, not the crawled site.",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "rule_id": "R-MISSING-INPUTS",
+      "external_code": null,
+      "severity": "warn",
+      "root_cause": "RC-SAMPLES",
+      "state": "warn",
+      "title": "Campaign description and/or sample messages blank (local rule)",
+      "detail": "Campaign description and sample messages are both blank.",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "rule_id": "R-30886",
+      "external_code": "30886",
+      "severity": "warn",
+      "root_cause": "RC-SAMPLES",
+      "state": "not_applicable",
+      "title": "Campaign vetting rejection - Invalid Campaign Description",
+      "detail": "No description to vet.",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "rule_id": "R-30893",
+      "external_code": "30893",
+      "severity": "warn",
+      "root_cause": "RC-SAMPLES",
+      "state": "not_applicable",
+      "title": "Campaign vetting rejection - Inconsistency between Sample Message and Use-case",
+      "detail": "Fewer than 2 samples to compare.",
+      "evidence_refs": [],
+      "note": ""
+    },
+    {
+      "rule_id": "R-30553",
+      "external_code": "30553",
+      "severity": "fail",
+      "root_cause": "RC-AUTH-2FA",
+      "state": "not_applicable",
+      "title": "SMS is forced for two-factor authentication",
+      "detail": "Marketing/product messaging with no authentication flow.",
+      "evidence_refs": [],
+      "note": ""
+    }
+  ],
+  "findings": [
+    {
+      "root_cause": "RC-OPTIN-CONTROL",
+      "label": "No separable, optional, unchecked SMS consent control on the live URL",
+      "heading": "SMS consent appears mandatory",
+      "state": "warn",
+      "codes": [
+        "30931"
+      ],
+      "details": [
+        "Consent has aria-required=\"true\" (and often a visible asterisk) but no `required` attribute. Not a deterministic rejection; a human reviewer may read it as mandatory."
+      ],
+      "evidence_refs": [
+        {
+          "url": "https://4mdentalimplants.com/",
+          "evidence_id": "input_2_7_1",
+          "selector": "input[type=checkbox][name=\"input_7.1\"]"
+        }
+      ],
+      "rule_ids": [
+        "R-30931"
+      ],
+      "severity_rank": 1
+    },
+    {
+      "root_cause": "RC-POLICY-CONFLICT",
+      "label": "Privacy policy sharing language conflicts with or omits the 10DLC non-sharing statement",
+      "heading": "Privacy policy conflicts with 10DLC non-sharing requirements",
+      "state": "fail",
+      "codes": [
+        "30932",
+        "30908"
+      ],
+      "details": [
+        "Policy permits sharing with affiliates/marketing partners and has no explicit carve-out.",
+        "Conflicting sharing language present. A compliant paragraph alone does not cure it without 'notwithstanding any other provision' language."
+      ],
+      "evidence_refs": [
+        {
+          "url": "https://4mdentalimplants.com/privacy-policy/",
+          "evidence_id": "privacy-text"
+        },
+        {
+          "url": "https://4mdentalimplants.com/privacy-policy/"
+        }
+      ],
+      "rule_ids": [
+        "R-30932",
+        "R-30908"
+      ],
+      "severity_rank": 0
+    },
+    {
+      "root_cause": "RC-TERMS-LIABILITY",
+      "label": "Terms omit carrier non-liability clause",
+      "heading": "Terms omit the carrier non-liability clause",
+      "state": "fail",
+      "codes": [
+        "30563"
+      ],
+      "details": [
+        "No carrier non-liability clause (carriers not liable for delayed/undelivered messages)."
+      ],
+      "evidence_refs": [
+        {
+          "url": "https://4mdentalimplants.com/terms-of-use/",
+          "evidence_id": "terms-text"
+        }
+      ],
+      "rule_ids": [
+        "R-30563"
+      ],
+      "severity_rank": 0
+    },
+    {
+      "root_cause": "RC-SAMPLES",
+      "label": "Sample messages missing or inconsistent with use case",
+      "heading": "Campaign description or sample messages are incomplete",
+      "state": "warn",
+      "codes": [],
+      "details": [
+        "Campaign description and sample messages are both blank."
+      ],
+      "evidence_refs": [],
+      "rule_ids": [
+        "R-MISSING-INPUTS"
+      ],
+      "severity_rank": 1
+    }
+  ]
+}

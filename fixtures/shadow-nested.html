@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Nested shadow roots</title></head>
+<body>
+<header><h1>Acme Widget Co</h1><nav><a href="/privacy.html">Privacy Policy</a>
+<a href="/terms.html">Terms of Service</a><a href="/contact.html">Contact</a></nav></header>
+<main>
+
+<div id="outer"></div>
+<script>
+const outer = document.getElementById('outer').attachShadow({ mode: 'open' });
+outer.innerHTML = '<div id="inner"></div>';
+const inner = outer.getElementById('inner').attachShadow({ mode: 'open' });
+inner.innerHTML = `
+  <form id="lead" method="post" action="/submit">
+    <label for="phone">Phone</label><input id="phone" name="phone" type="tel">
+    <label><input type="checkbox" name="sms"> I agree to receive recurring promotional text messages from Acme Widget Co. Message frequency varies. Message and data rates may apply. Reply STOP to cancel.</label>
+    <button type="submit">Send</button>
+  </form>`;
+</script>
+
+<section class="about"><h2>About Acme Widget Co</h2><p>Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region. Acme Widget Co manufactures industrial widgets for businesses across the region.</p></section>
+</main>
+<footer><a href="/privacy.html">Privacy Policy</a> | <a href="/terms.html">Terms of Service</a></footer>
+</body></html>

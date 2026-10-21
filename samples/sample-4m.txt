@@ -1,0 +1,54 @@
+────────────────────────────────────────────────────────────────
+SMS OPT-IN AUDIT — NOT READY
+────────────────────────────────────────────────────────────────
+URL        https://4mdentalimplants.com/
+Brand      4M Dental Implant Center
+Audited    2026-10-21T14:16:06.577Z
+Registry   v1.0.0
+
+CHECKS     8 passed  5 findings  1 unknown  4 n/a
+
+COVERAGE
+  200  https://4mdentalimplants.com/
+       1 form(s), 1 phone input(s), 1 SMS control(s)
+  200  https://4mdentalimplants.com/privacy-policy/
+       0 form(s), 0 phone input(s), 0 SMS control(s)
+  200  https://4mdentalimplants.com/terms-of-use/
+       0 form(s), 0 phone input(s), 0 SMS control(s)
+
+FINDINGS
+
+  1. [WARN] SMS consent appears mandatory
+     codes: 30931
+     - Consent has aria-required="true" (and often a visible asterisk) but no `required` attribute. Not a deterministic rejection; a human reviewer may read it as mandatory.
+
+  2. [FAIL] Privacy policy conflicts with 10DLC non-sharing requirements
+     codes: 30932, 30908
+     - Policy permits sharing with affiliates/marketing partners and has no explicit carve-out.
+     - Conflicting sharing language present. A compliant paragraph alone does not cure it without 'notwithstanding any other provision' language.
+
+  3. [FAIL] Terms omit the carrier non-liability clause
+     codes: 30563
+     - No carrier non-liability clause (carriers not liable for delayed/undelivered messages).
+
+  4. [WARN] Campaign description or sample messages are incomplete
+     codes: none (local finding)
+     - Campaign description and sample messages are both blank.
+
+WHAT TO DO
+  1. Add one dedicated SMS consent checkbox, unchecked by default.
+  2. Do not add the `required` attribute; users must submit without opting in.
+  3. Keep SMS consent separate from Terms/Privacy acceptance and from email/voice.
+  4. Put all four disclosures directly in the label: message type, frequency, "message and data rates may apply", and "Reply STOP".
+  5. Add, near the top of the policy: "Notwithstanding any other provision of this Privacy Policy, no mobile information or SMS opt-in data will be shared with third parties or affiliates for marketing or promotional purposes."
+  6. Revise or scope any general clause that permits sharing with advertisers, marketing partners, or affiliated companies.
+  7. State message frequency and include the "message and data rates may apply" line.
+  8. Add: "Carriers are not liable for delayed or undelivered messages."
+  9. Provide at least two sample messages that name the brand and include STOP.
+  10. Wrap template variables in [brackets].
+  11. Make samples match the declared use case.
+
+UNKNOWN (not passes)
+  - 30909: No message_flow supplied. This rule reads the registration field, not the crawled site.
+
+────────────────────────────────────────────────────────────────

@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Playwright browsers are downloaded per-machine, never committed
+ms-playwright/
+
+# Generated reports
+reports/*.md
+reports/*.txt
+reports/*.json
+!reports/.gitkeep
+
+# Local env
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+logs/

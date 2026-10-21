@@ -1,0 +1,508 @@
+{
+  "registry_version": "1.0.0",
+  "verified_at": "2026-10-21",
+  "verification_note": "Every code below was fetched from its live Twilio documentation page on verified_at. Codes NOT in this registry must not be emitted as authority. See /unverified/ block at bottom.",
+  "authority_root": "https://www.twilio.com/docs/api/errors/",
+  "severity_levels": [
+    "fail",
+    "warn",
+    "info",
+    "unknown",
+    "not_applicable",
+    "silent"
+  ],
+  "severity_semantics": {
+    "fail": "Twilio-documented rejection condition that the evidence positively demonstrates.",
+    "warn": "Twilio-documented rejection condition that the evidence suggests but cannot confirm without human review.",
+    "info": "Observation with no Twilio rejection code attached.",
+    "unknown": "Required evidence was not obtained. NEVER counts as a pass.",
+    "not_applicable": "Precondition not met; rule does not apply to this campaign/site.",
+    "silent": "Requirement is absent from all Twilio definitions. Report nothing, or mention only in an appendix as optional."
+  },
+  "root_cause_groups": {
+    "RC-OPTIN-CONTROL": {
+      "label": "No separable, optional, unchecked SMS consent control on the live URL",
+      "collapse_note": "Codes 30924, 30925, 30931, 30923, 30508, 30556 all describe facets of this one gap. Report ONE finding, list all matched codes as references. Do not present as N independent errors."
+    },
+    "RC-POLICY-CONFLICT": {
+      "label": "Privacy policy sharing language conflicts with or omits the 10DLC non-sharing statement",
+      "collapse_note": "30932 and 30908 are the same root cause. Report ONE finding."
+    },
+    "RC-TERMS-LIABILITY": {
+      "label": "Terms omit carrier non-liability clause",
+      "collapse_note": "Single code."
+    },
+    "RC-WEBSITE-CONTEXT": {
+      "label": "Submitted URL is a form/landing page without enough brand context",
+      "collapse_note": "30920 (form-only) and 30907 (URL/brand mismatch) are adjacent but distinct; keep separate."
+    },
+    "RC-MESSAGE-FLOW": {
+      "label": "Registration message_flow is incomplete or unverifiable",
+      "collapse_note": "Single code."
+    },
+    "RC-SAMPLES": {
+      "label": "Sample messages missing or inconsistent with use case",
+      "collapse_note": "30886 and 30893 are distinct."
+    },
+    "RC-AUTH-2FA": {
+      "label": "SMS forced as sole 2FA/authentication channel",
+      "collapse_note": "Single code. Scoped away from marketing opt-in forms."
+    }
+  },
+  "rules": [
+    {
+      "id": "R-30925",
+      "external_code": "30925",
+      "external_title": "Campaign rejected: Opt-in must be unchecked by default; active consent required",
+      "authority_url": "https://www.twilio.com/docs/api/errors/30925",
+      "products": [
+        "A2P_10DLC"
+      ],
+      "root_cause": "RC-OPTIN-CONTROL",
+      "severity": "fail",
+      "applies_when": "form_count_with_phone >= 1 AND sms_consent_control_count >= 1",
+      "required_evidence": [
+        "sms_consent_control.present",
+        "sms_consent_control.checked_resting_state"
+      ],
+      "evaluation": "deterministic",
+      "check": "sms_consent_control exists AND resting checked === false AND hasCheckedAttr === false",
+      "on_missing_evidence": "unknown",
+      "note": "If no SMS consent control exists at all, this is not a 30925 fail — 30925 describes a control that IS pre-selected. Evaluate R-OPTIN-ABSENT instead.",
+      "verified_at": "2026-10-21"
+    },
+    {
+      "id": "R-30508",
+      "external_code": "30508",
+      "external_title": "Toll Free verification rejection - Pre-selected opt-in checkbox is not allowed",
+      "authority_url": "https://www.twilio.com/docs/api/errors/30508",
+      "products": [
+        "TOLL_FREE"
+      ],
+      "root_cause": "RC-OPTIN-CONTROL",
+      "severity": "fail",
+      "applies_when": "product == TOLL_FREE AND sms_consent_control_count >= 1",
+      "required_evidence": [
+        "sms_consent_control.checked_resting_state"
+      ],
+      "evaluation": "deterministic",
+      "check": "sms_consent_control.checked === false at rest, including post-hydration",
+      "on_missing_evidence": "unknown",
+      "verified_at": "2026-10-21"
+    },
+    {
+      "id": "R-30924",
+      "external_code": "30924",
+      "external_title": "Campaign rejected: Missing or non-compliant consent agreement language in opt-in flow",
+      "authority_url": "https://www.twilio.com/docs/api/errors/30924",
+      "products": [
+        "A2P_10DLC"
+      ],
+      "root_cause": "RC-OPTIN-CONTROL",
+      "severity": "fail",
+      "applies_when": "sms_consent_control_count >= 1",
+      "required_evidence": [
+        "sms_consent_control.label_text_verbatim"
+      ],
+      "evaluation": "deterministic_plus_llm",
+      "required_elements": [
+        {
+          "key": "message_type",
+          "desc": "Nature of the messages to be received",
+          "severity": "fail"
+        },
+        {
+          "key": "frequency",
+          "desc": "Message frequency disclosure (e.g. 'Message frequency varies')",
+          "severity": "fail"
+        },
+        {
+          "key": "rates",
+          "desc": "'Message and data rates may apply'",
+          "severity": "fail"
+        },
+        {
+          "key": "opt_out",
+          "desc": "Opt-out instructions (e.g. 'Reply STOP to unsubscribe')",
+          "severity": "fail"
+        }
+      ],
+      "documented_fifth_element": {
+        "key": "help",
+        "desc": "'Reply HELP for help'",
+        "severity": "silent",
+        "note": "HELP is NOT in Twilio's 30924 definition and Twilio's own passing examples omit it. Do not fail. Do not warn. Appendix only."
+      },
+      "element_count_note": "Twilio documents FOUR required elements. A tool asserting a different count as a Twilio requirement is overstating the authority.",
+      "on_missing_evidence": "unknown",
+      "verified_at": "2026-10-21"
+    },
+    {
+      "id": "R-30931",
+      "external_code": "30931",
+      "external_title": "Campaign rejected: Opt-in process must allow consumers to decline",
+      "authority_url": "https://www.twilio.com/docs/api/errors/30931",
+      "products": [
+        "A2P_10DLC"
+      ],
+      "root_cause": "RC-OPTIN-CONTROL",
+      "severity": "fail",
+      "applies_when": "form_count_with_phone >= 1",
+      "required_evidence": [
+        "form.primary_submit_enabled_without_consent",
+        "sms_consent_control.html_required_attr"
+      ],
+      "evaluation": "deterministic",
+      "check": "sms_consent_control must NOT carry the HTML `required` attribute, AND primary action must be completable with consent unchecked.",
+      "false_positive_guards": [
+        "A passive sentence like 'By clicking Submit you agree to receive texts' with no checkbox is a 30925/30931 problem, but confirm no separate checkbox exists before flagging.",
+        "aria-required='true' is NOT the same signal as the required attribute. Report as info/warn at most; it does affect human reviewer perception."
+      ],
+      "on_missing_evidence": "unknown",
+      "verified_at": "2026-10-21"
+    },
+    {
+      "id": "R-30923",
+      "external_code": "30923",
+      "external_title": "Campaign rejected: Message consent cannot be required for service use",
+      "authority_url": "https://www.twilio.com/docs/api/errors/30923",
+      "products": [
+        "A2P_10DLC"
+      ],
+      "root_cause": "RC-OPTIN-CONTROL",
+      "severity": "fail",
+      "applies_when": "form_count_with_phone >= 1",
+      "required_evidence": [
+        "form.consent_vs_terms_bundling",
+        "sms_consent_control.html_required_attr"
+      ],
+      "evaluation": "deterministic_plus_llm",
+      "on_missing_evidence": "unknown",
+      "verified_at": "2026-10-21"
+    },
+    {
+      "id": "R-30556",
+      "external_code": "30556",
+      "external_title": "SMS consent is bundled with other communication channels",
+      "authority_url": "https://www.twilio.com/docs/api/errors/30556",
+      "products": [
+        "A2P_10DLC",
+        "TOLL_FREE"
+      ],
+      "root_cause": "RC-OPTIN-CONTROL",
+      "severity": "fail",
+      "applies_when": "sms_consent_control_count >= 1",
+      "required_evidence": [
+        "sms_consent_control.label_text_verbatim"
+      ],
+      "evaluation": "llm",
+      "check": "Consent label must not bundle SMS with email and/or phone calls in a single control.",
+      "provenance_warning": "The code and definition are verified. No policy name or effective date is attached, because Twilio's own page names none. Omit all policy names and dates from rendered output.",
+      "on_missing_evidence": "unknown",
+      "verified_at": "2026-10-21"
+    },
+    {
+      "id": "R-OPTIN-ABSENT",
+      "external_code": null,
+      "external_code_candidates": [
+        "30925",
+        "30924",
+        "30909"
+      ],
+      "external_title": "No SMS opt-in control on the audited URL (local rule)",
+      "authority_url": "https://www.twilio.com/docs/api/errors/30925",
+      "products": [
+        "A2P_10DLC",
+        "TOLL_FREE"
+      ],
+      "root_cause": "RC-OPTIN-CONTROL",
+      "severity": "fail",
+      "applies_when": "campaign.claims_website_optin == true",
+      "required_evidence": [
+        "forms.all_inputs",
+        "sms_consent_control_count"
+      ],
+      "evaluation": "deterministic",
+      "check": "phone_input_count == 0 OR sms_consent_control_count == 0",
+      "reporting": "Emit as a LOCAL finding. List candidate codes as 'may trigger' with links, NOT as 'ERR-xxxxx'. Codes 30924/30925/30932 presuppose an existing control or policy; citing them as the direct cause of a missing field is a misattribution.",
+      "on_missing_evidence": "unknown",
+      "verified_at": "2026-10-21"
+    },
+    {
+      "id": "R-30932",
+      "external_code": "30932",
+      "external_title": "Campaign rejected: Privacy policy must disclose third-party data sharing",
+      "authority_url": "https://www.twilio.com/docs/api/errors/30932",
+      "products": [
+        "A2P_10DLC"
+      ],
+      "root_cause": "RC-POLICY-CONFLICT",
+      "severity": "fail",
+      "applies_when": "privacy_policy.available == true",
+      "required_evidence": [
+        "privacy_policy.full_text",
+        "privacy_policy.full_text_search_performed"
+      ],
+      "evaluation": "deterministic_plus_llm",
+      "check": "Policy must state mobile info / SMS opt-in data is not shared, sold, or transferred to third parties or affiliates for marketing. Must also contain no contradictory general sharing clause without a carve-out.",
+      "evidence_floor": "A truncated excerpt (<1000 chars) is NOT sufficient to assert a negative ('never states'). Positive claim of absence requires full-text search. If only an excerpt was captured, return unknown, not fail.",
+      "on_missing_evidence": "unknown",
+      "verified_at": "2026-10-21"
+    },
+    {
+      "id": "R-30908",
+      "external_code": "30908",
+      "external_title": "Campaign vetting rejection - Compliant Privacy Policy Required",
+      "authority_url": "https://www.twilio.com/docs/api/errors/30908",
+      "products": [
+        "A2P_10DLC"
+      ],
+      "root_cause": "RC-POLICY-CONFLICT",
+      "severity": "fail",
+      "applies_when": "privacy_policy.available == true",
+      "required_evidence": [
+        "privacy_policy.full_text",
+        "privacy_policy.conflicting_sharing_clauses"
+      ],
+      "evaluation": "deterministic_plus_llm",
+      "check": "No conflicting sharing language that permits affiliate/partner sharing of personal data without an SMS carve-out.",
+      "note": "A compliant paragraph added at the bottom does NOT cure a contradictory clause near the top without explicit 'Notwithstanding any other provision' language.",
+      "on_missing_evidence": "unknown",
+      "verified_at": "2026-10-21"
+    },
+    {
+      "id": "R-30563",
+      "external_code": "30563",
+      "external_title": "Terms of Service missing carrier liability disclosure",
+      "authority_url": "https://www.twilio.com/docs/api/errors/30563",
+      "products": [
+        "A2P_10DLC",
+        "TOLL_FREE"
+      ],
+      "root_cause": "RC-TERMS-LIABILITY",
+      "severity": "fail",
+      "applies_when": "terms.available == true",
+      "required_evidence": [
+        "terms.full_text"
+      ],
+      "evaluation": "deterministic",
+      "check": "Terms contain a clause stating wireless carriers are not liable for delayed or undelivered messages.",
+      "false_positive_guard": "Beware matches on the verb 'stop' (e.g. 'you may stop using the Service'). Require opt-out or carrier-liability phrasing specifically.",
+      "provenance_warning": "Do not cite any named policy or date. Twilio's 30563 page names none.",
+      "on_missing_evidence": "unknown",
+      "verified_at": "2026-10-21"
+    },
+    {
+      "id": "R-30920",
+      "external_code": "30920",
+      "external_title": "Campaign rejected: Website is only a form; insufficient business context",
+      "authority_url": "https://www.twilio.com/docs/api/errors/30920",
+      "products": [
+        "A2P_10DLC"
+      ],
+      "root_cause": "RC-WEBSITE-CONTEXT",
+      "severity": "warn",
+      "applies_when": "audited_url.is_root_or_business_page == false",
+      "required_evidence": [
+        "page.visible_word_count",
+        "page.brand_identification",
+        "page.business_description"
+      ],
+      "evaluation": "deterministic_plus_llm",
+      "check": "Page must identify the business and provide business context beyond a bare form.",
+      "local_threshold": {
+        "word_count_min": 55,
+        "label": "LOCAL HEURISTIC — NOT a Twilio requirement",
+        "note": "Twilio 30920 states no numeric threshold. Never render this number as a Twilio rule."
+      },
+      "on_missing_evidence": "unknown",
+      "verified_at": "2026-10-21"
+    },
+    {
+      "id": "R-30907",
+      "external_code": "30907",
+      "external_title": "Campaign vetting rejection - Website URL Validation Issue",
+      "authority_url": "https://www.twilio.com/docs/api/errors/30907",
+      "products": [
+        "A2P_10DLC"
+      ],
+      "root_cause": "RC-WEBSITE-CONTEXT",
+      "severity": "warn",
+      "applies_when": "always",
+      "required_evidence": [
+        "page.brand_identification",
+        "campaign.brand_name",
+        "page.consent_flow_present"
+      ],
+      "evaluation": "llm",
+      "check": "Site brand name and purpose must match the registered brand and campaign use case.",
+      "reporting_rule": "If this evaluates clean, report as INFO 'site identifies <brand>' WITHOUT attaching code 30907. A pass is not an error condition and must not wear an error-code badge.",
+      "on_missing_evidence": "unknown",
+      "verified_at": "2026-10-21"
+    },
+    {
+      "id": "R-30909",
+      "external_code": "30909",
+      "external_title": "Campaign rejected: Message Flow or Call to Action incomplete/unverified",
+      "authority_url": "https://www.twilio.com/docs/api/errors/30909",
+      "products": [
+        "A2P_10DLC"
+      ],
+      "root_cause": "RC-MESSAGE-FLOW",
+      "severity": "fail",
+      "applies_when": "campaign.message_flow provided",
+      "required_evidence": [
+        "campaign.message_flow_text",
+        "campaign.optin_methods_declared"
+      ],
+      "evaluation": "llm",
+      "check": "message_flow must describe every opt-in path end to end and link privacy policy and terms.",
+      "misattribution_warning": "30909 is a REGISTRATION FIELD problem, not a website crawl result. Never emit 30909 because a crawled homepage had 0 phone inputs.",
+      "on_missing_evidence": "unknown",
+      "verified_at": "2026-10-21"
+    },
+    {
+      "id": "R-30886",
+      "external_code": "30886",
+      "external_title": "Campaign vetting rejection - Invalid Campaign Description",
+      "authority_url": "https://www.twilio.com/docs/api/errors/30886",
+      "products": [
+        "A2P_10DLC"
+      ],
+      "root_cause": "RC-SAMPLES",
+      "severity": "warn",
+      "applies_when": "always",
+      "required_evidence": [
+        "campaign.description_text"
+      ],
+      "evaluation": "deterministic_plus_llm",
+      "check": "Description must be present, specific, and match the use case.",
+      "on_missing_evidence": "unknown",
+      "verified_at": "2026-10-21"
+    },
+    {
+      "id": "R-30893",
+      "external_code": "30893",
+      "external_title": "Campaign vetting rejection - Inconsistency between Sample Message and Use-case",
+      "authority_url": "https://www.twilio.com/docs/api/errors/30893",
+      "products": [
+        "A2P_10DLC"
+      ],
+      "root_cause": "RC-SAMPLES",
+      "severity": "warn",
+      "applies_when": "campaign.sample_messages provided",
+      "required_evidence": [
+        "campaign.sample_messages",
+        "campaign.usecase"
+      ],
+      "evaluation": "llm",
+      "check": ">=2 samples; templates in [brackets]; at least one names the business; opt-out present; content consistent with declared use case.",
+      "misattribution_warning": "30893 is an INCONSISTENCY code, not a 'no samples entered' code. For entirely absent samples and a blank description, use R-MISSING-INPUTS (local, no code).",
+      "on_missing_evidence": "unknown",
+      "verified_at": "2026-10-21"
+    },
+    {
+      "id": "R-30553",
+      "external_code": "30553",
+      "external_title": "SMS is forced for two-factor authentication",
+      "authority_url": "https://www.twilio.com/docs/api/errors/30553",
+      "products": [
+        "A2P_10DLC",
+        "TOLL_FREE"
+      ],
+      "root_cause": "RC-AUTH-2FA",
+      "severity": "fail",
+      "applies_when": "campaign.usecase_includes_authentication == true OR site.has_2fa_flow == true",
+      "required_evidence": [
+        "site.authentication_flow_channels"
+      ],
+      "evaluation": "llm",
+      "check": "If OTP/2FA is used, at least one non-SMS channel (email, voice fallback, push) must be offered.",
+      "scope_guard": "MUST be not_applicable for marketing/product/lifecycle messaging with no authentication flow. Do not group this with consent-forcing codes 30931/30923.",
+      "on_missing_evidence": "unknown",
+      "verified_at": "2026-10-21"
+    },
+    {
+      "id": "R-MISSING-INPUTS",
+      "external_code": null,
+      "external_title": "Campaign description and/or sample messages blank (local rule)",
+      "authority_url": "https://www.twilio.com/docs/api/errors/30886",
+      "products": [
+        "A2P_10DLC"
+      ],
+      "root_cause": "RC-SAMPLES",
+      "severity": "warn",
+      "applies_when": "always",
+      "required_evidence": [
+        "campaign.description_text",
+        "campaign.sample_messages"
+      ],
+      "evaluation": "deterministic",
+      "check": "description non-empty AND sample_message_count >= 2",
+      "reporting": "Emit as WARN with no external code. Do not attach 30886 or 30893 to an empty field.",
+      "on_missing_evidence": "unknown",
+      "verified_at": "2026-10-21"
+    },
+    {
+      "id": "R-LINK-POLICIES",
+      "external_code": null,
+      "external_title": "Privacy Policy and Terms links resolve and are reachable",
+      "authority_url": "https://www.twilio.com/docs/api/errors/30925",
+      "products": [
+        "A2P_10DLC",
+        "TOLL_FREE"
+      ],
+      "root_cause": "RC-WEBSITE-CONTEXT",
+      "severity": "info",
+      "applies_when": "always",
+      "required_evidence": [
+        "links.privacy",
+        "links.terms",
+        "links.http_status"
+      ],
+      "evaluation": "deterministic",
+      "check": "Both URLs return 200 and are publicly accessible without login.",
+      "reporting": "Positive checks carry NO error code. Never badge a pass with a Twilio error number.",
+      "verified_at": "2026-10-21"
+    }
+  ],
+  "unverified": [
+    {
+      "claim": "Error codes 30940-30971 range (March 2026 granular codes)",
+      "status": "unverified",
+      "action": "Do not cite range. Only cite an individual code if its /docs/api/errors/{code} page resolves."
+    },
+    {
+      "claim": "Sept 2026 Unified Content Policy, codes 30532-30567",
+      "status": "unverified",
+      "action": "No Twilio document names this policy or these ranges. Omit all policy names and effective dates."
+    },
+    {
+      "claim": "Error 30919",
+      "status": "not_found",
+      "action": "No Twilio error page found. Do not emit."
+    },
+    {
+      "claim": "Error 30922",
+      "status": "not_found",
+      "action": "No Twilio error page found. Do not emit."
+    },
+    {
+      "claim": "30924 requires five CTIA disclosures including HELP",
+      "status": "contradicted",
+      "action": "Twilio documents four. HELP is not required."
+    }
+  ],
+  "scoring": {
+    "single_score_allowed": false,
+    "rationale": "A composite score obscures which single defect blocks approval. Emit findings, coverage, and unknowns separately.",
+    "if_forced": {
+      "formula": "fail_count / (evaluated_rules - not_applicable_count)",
+      "forbidden": [
+        "counting unknown as pass",
+        "counting unevaluated rules as pass",
+        "implying guaranteed carrier approval"
+      ]
+    }
+  }
+}

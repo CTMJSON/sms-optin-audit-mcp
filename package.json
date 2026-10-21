@@ -1,0 +1,23 @@
+{
+  "name": "sms-optin-audit-mcp",
+  "version": "0.1.0",
+  "description": "Local MCP server for evidence-backed A2P 10DLC / Toll-Free SMS opt-in audits.",
+  "type": "module",
+  "bin": {
+    "sms-optin-audit-mcp": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "python3 test_rules.py && node ssrf_test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "zod": "^3.25.0"
+  },
+  "optionalDependencies": {
+    "playwright": "1.63.0"
+  }
+}
